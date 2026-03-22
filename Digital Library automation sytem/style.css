@@ -1,0 +1,225 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    min-height: 100vh;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar h2 {
+    font-weight: 600;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar a::after {
+    content: '';
+    width: 0%;
+    height: 2px;
+    background: #ffd369;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    transition: 0.3s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* ================= HERO ================= */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    opacity: 0.8;
+    font-size: 18px;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    background: #ffd369;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    background: #ffb703;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* ================= CARDS ================= */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 25px;
+    border-radius: 20px;
+    width: 180px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255,255,255,0.25);
+}
+
+.card br {
+    margin-bottom: 8px;
+}
+/* ================= ABOUT PAGE ================= */
+.about-section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.about-title {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.about-desc {
+    max-width: 700px;
+    margin: auto;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* ================= TEAM ================= */
+.team-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.team-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    border-radius: 20px;
+    width: 200px;
+    transition: 0.4s;
+}
+
+.team-card:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+/* ================= STATS ================= */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.stat-box h2 {
+    font-size: 32px;
+    color: #ffd369;
+}
+
+/* ================= INPUT ================= */
+input {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin: 10px;
+    width: 250px;
+    outline: none;
+}
+
+/* ================= TABLE ================= */
+table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: white;
+    color: black;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+th {
+    background: #667eea;
+    color: white;
+}
+
+td, th {
+    padding: 12px;
+    text-align: center;
+}
+
+tr:hover {
+    background: #f2f2f2;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

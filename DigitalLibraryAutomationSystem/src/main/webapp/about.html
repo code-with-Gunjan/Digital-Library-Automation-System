@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>About Us</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Extra About Styling */
+.about-section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.about-title {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.about-desc {
+    max-width: 700px;
+    margin: auto;
+    opacity: 0.9;
+}
+
+/* Team */
+.team {
+    margin-top: 50px;
+}
+
+.team-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.team-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    border-radius: 20px;
+    width: 200px;
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+/* Stats */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-box h2 {
+    font-size: 30px;
+    color: #ffd369;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>📚 SmartLibrary</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="find.html">Find</a>
+        <a href="blog.html">Blog</a>
+    </div>
+</div>
+
+<!-- About Section -->
+<div class="about-section">
+    <h1 class="about-title">About Our Library System</h1>
+    <p class="about-desc">
+        SmartLibrary is a modern web-based system designed to simplify library management. 
+        It helps students and librarians manage books, track records, and improve efficiency 
+        with a clean and user-friendly interface.
+    </p>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-box">
+            <h2>500+</h2>
+            <p>Books Managed</p>
+        </div>
+        <div class="stat-box">
+            <h2>200+</h2>
+            <p>Active Users</p>
+        </div>
+        <div class="stat-box">
+            <h2>50+</h2>
+            <p>Libraries Connected</p>
+        </div>
+    </div>
+
+    <!-- Team -->
+    <div class="team">
+        <h2>Our Team</h2>
+
+        <div class="team-container">
+            <div class="team-card">
+                <h3>Tanisha</h3>
+                <p>Frontend Developer</p>
+            </div>
+
+            <div class="team-card">
+                <h3>Rahul</h3>
+                <p>Backend Developer</p>
+            </div>
+
+            <div class="team-card">
+                <h3>Anjali</h3>
+                <p>UI/UX Designer</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

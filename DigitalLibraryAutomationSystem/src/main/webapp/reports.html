@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reports</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📊 Reports</h1>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h2 id="totalBooks">0</h2>
+            <p>Total Books</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalStudents">0</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalIssues">0</h2>
+            <p>Issued Books</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function loadReports() {
+    let books = JSON.parse(localStorage.getItem("books")) || [];
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+    let issues = JSON.parse(localStorage.getItem("issues")) || [];
+
+    document.getElementById("totalBooks").innerText = books.length;
+    document.getElementById("totalStudents").innerText = students.length;
+    document.getElementById("totalIssues").innerText = issues.length;
+}
+
+loadReports();
+</script>
+
+</body>
+</html>

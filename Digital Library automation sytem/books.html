@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Books Dashboard</title>
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+}
+
+/* Container */
+.container {
+    background: white;
+    color: black;
+    width: 90%;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* Inputs */
+input, select {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 8px;
+}
+
+/* Buttons */
+button {
+    padding: 10px 15px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Table */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+td, th {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.available {
+    color: green;
+}
+
+.issued {
+    color: red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 Smart Books Dashboard</h1>
+
+<div class="container">
+
+<!-- Add Book -->
+<input type="text" id="bookName" placeholder="Book Name">
+<input type="text" id="authorName" placeholder="Author">
+
+<select id="category">
+    <option>General</option>
+    <option>Education</option>
+    <option>Story</option>
+</select>
+
+<button onclick="addBook()">Add Book</button>
+
+<br>
+
+<!-- Search + Filter -->
+<input type="text" id="searchInput" placeholder="Search..." onkeyup="searchBook()">
+
+<select id="filterStatus" onchange="filterBooks()">
+    <option value="all">All</option>
+    <option value="Available">Available</option>
+    <option value="Issued">Issued</option>
+</select>
+
+<!-- Table -->
+<table>
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Rating</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="bookList"></tbody>
+</table>
+
+</div>
+
+<script>
+let books = JSON.parse(localStorage.getItem("books")) || [];
+
+function saveData() {
+    localStorage.setItem("books", JSON.stringify(books));
+}
+
+function addBook() {
+    let name = document.getElementById("bookName").value;
+    let author = document.getElementById("authorName").value;
+    let category = document.getElementById("category").value;
+
+    if (!name || !author) {
+        alert("Fill all fields");
+        return;
+    }
+
+    books.push({
+        name,
+        author,
+        category,
+        rating: 0,
+        status: "Available"
+    });
+
+    saveData();
+    displayBooks();
+}
+
+function displayBooks(data = books) {
+    let list = document.getElementById("bookList");
+    list.innerHTML = "";
+
+    data.forEach((book, index) => {
+        list.innerHTML += `
+            <tr>
+                <td>${book.name}</td>
+                <td>${book.author}</td>
+                <td>${book.category}</td>
+                <td>${book.rating} ⭐</td>
+                <td class="${book.status === 'Available' ? 'available' : 'issued'}">
+                    ${book.status}
+                </td>
+                <td>
+                    <button onclick="toggle(${index})">Issue</button>
+                    <button onclick="rateBook(${index})">⭐</button>
+                    <button onclick="deleteBook(${index})">Delete</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function toggle(index) {
+    books[index].status =
+        books[index].status === "Available" ? "Issued" : "Available";
+    saveData();
+    displayBooks();
+}
+
+function deleteBook(index) {
+    books.splice(index, 1);
+    saveData();
+    displayBooks();
+}
+
+function rateBook(index) {
+    let rating = prompt("Rate (1-5)");
+    if (rating >= 1 && rating <= 5) {
+        books[index].rating = rating;
+        saveData();
+        displayBooks();
+    }
+}
+
+function searchBook() {
+    let value = document.getElementById("searchInput").value.toLowerCase();
+
+    let filtered = books.filter(b =>
+        b.name.toLowerCase().includes(value)
+    );
+
+    displayBooks(filtered);
+}
+
+function filterBooks() {
+    let status = document.getElementById("filterStatus").value;
+
+    if (status === "all") {
+        displayBooks();
+        return;
+    }
+
+    let filtered = books.filter(b => b.status === status);
+    displayBooks(filtered);
+}
+
+displayBooks();
+</script>
+
+</body>
+</html>

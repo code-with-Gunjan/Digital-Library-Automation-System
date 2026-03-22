@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Smart Books Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #6a11cb);
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    padding: 25px 0;
+}
+
+.container {
+    width: 65%;
+    margin: auto;
+    background: #f5f5dc;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* Top inputs */
+.top {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+input, select {
+    padding: 7px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 140px;
+}
+
+/* Add button */
+.add-btn {
+    background: #5aa2e6;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Search row */
+.search-box {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+}
+
+th {
+    font-size: 13px;
+    border-bottom: 1px solid #bbb;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+/* Buttons */
+.btn {
+    padding: 5px 8px;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    margin: 2px;
+    color: white;
+    cursor: pointer;
+}
+
+.issue { background: #4da3ff; }
+.return { background: #28a745; }
+.delete { background: #ff4d4d; }
+
+</style>
+</head>
+
+<body>
+
+<h1> 📚Smart Books Dashboard</h1>
+
+<div class="container">
+
+    <!-- Top Row -->
+    <div class="top">
+        <input type="text" id="book" placeholder="Book Name">
+        <input type="text" id="author" placeholder="Author">
+
+        <select id="category">
+            <option>General</option>
+            <option>Fiction</option>
+            <option>Education</option>
+        </select>
+
+        <button class="add-btn" onclick="addBook()">Add Book</button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+        <input type="text" id="search" placeholder="Search..." onkeyup="searchBook()">
+
+        <select>
+            <option>All</option>
+            <option>Available</option>
+            <option>Issued</option>
+        </select>
+    </div>
+
+    <!-- Table -->
+    <table id="table">
+        <tr>
+            <th>Book</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Rating</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+
+function addBook() {
+    let book = document.getElementById("book").value;
+    let author = document.getElementById("author").value;
+    let category = document.getElementById("category").value;
+
+    if (!book || !author) {
+        alert("Fill all fields!");
+        return;
+    }
+
+    let table = document.getElementById("table");
+    let row = table.insertRow();
+
+    row.innerHTML = `
+        <td>${book}</td>
+        <td>${author}</td>
+        <td>${category}</td>
+        <td>0 ⭐</td>
+        <td class="status">Available</td>
+        <td>
+            <button class="btn issue" onclick="issueBook(this)">Issue</button>
+            <button class="btn return" onclick="returnBook(this)">Return</button>
+            <button class="btn delete" onclick="deleteBook(this)">Delete</button>
+        </td>
+    `;
+}
+
+function deleteBook(btn) {
+    btn.closest("tr").remove();
+}
+
+function issueBook(btn) {
+    btn.closest("tr").querySelector(".status").innerText = "Issued";
+}
+
+function returnBook(btn) {
+    btn.closest("tr").querySelector(".status").innerText = "Available";
+}
+
+function searchBook() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let rows = document.querySelectorAll("#table tr");
+
+    rows.forEach((row, index) => {
+        if (index === 0) return;
+        row.style.display = row.innerText.toLowerCase().includes(input) ? "" : "none";
+    });
+}
+
+</script>
+
+</body>
+</html>

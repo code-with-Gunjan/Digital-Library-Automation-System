@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Smart Library</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    background: radial-gradient(circle at top,#1e293b,#020617);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* PARTICLES */
+.particle{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    opacity:0.3;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+/* GLASS EFFECT */
+.glass{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 40px;
+    position:sticky;
+    top:0;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    color:#38bdf8;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    margin-top:100px;
+}
+
+.hero h1{
+    font-size:45px;
+    background: linear-gradient(90deg,#38bdf8,#818cf8);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    opacity:0.7;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:25px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#6366f1,#8b5cf6);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px rgba(99,102,241,0.7);
+}
+
+/* CARDS */
+.container{
+    margin-top:80px;
+    display:flex;
+    justify-content:center;
+}
+
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:25px;
+    width:80%;
+}
+
+.card{
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    text-decoration:none;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 0 25px rgba(99,102,241,0.4);
+}
+
+
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    margin:50px;
+    opacity:0.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MOUSE GLOW -->
+<div class="glow" id="glow"></div>
+
+<!-- NAVBAR -->
+<div class="navbar glass">
+    <h2>📚 SmartLibrary</h2>
+    <div>
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="blog.html">Blog</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Smart Library System</h1>
+    <p>Next-gen digital library management 🚀</p>
+    <button class="btn" onclick="go()">Explore</button>
+</div>
+
+<!-- CARDS -->
+<div class="container">
+    <div class="card-container">
+
+        <a href="home.html" class="card glass">📖 <br> Home</a>
+        <a href="students.html" class="card glass">👨‍🎓 <br> Students</a>
+        <a href="issue.html" class="card glass">🔄 <br> Issue</a>
+        <a href="reports.html" class="card glass">📊 <br> Reports</a>
+
+    </div>
+</div>
+
+<div class="footer">Premium UI ✨</div>
+
+<script>
+
+/* PARTICLES */
+for(let i=0;i<40;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"%";
+    p.style.width = p.style.height = (2+Math.random()*4)+"px";
+    p.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(p);
+}
+
+/* MOUSE GLOW */
+const glow = document.getElementById("glow");
+
+document.addEventListener("mousemove",(e)=>{
+    glow.style.left = e.clientX - 125 + "px";
+    glow.style.top = e.clientY - 125 + "px";
+});
+
+/* BUTTON */
+function go(){
+    window.location.href="dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

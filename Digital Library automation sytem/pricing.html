@@ -1,0 +1,212 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<title>Pricing</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.pricing-section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* Toggle */
+.toggle {
+    margin: 20px;
+}
+
+.toggle button {
+    padding: 10px 20px;
+    border: none;
+    margin: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.active-toggle {
+    background: #ffd369;
+}
+
+/* Cards */
+.pricing-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.price-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 260px;
+    transition: 0.4s;
+    position: relative;
+}
+
+.price-card:hover {
+    transform: translateY(-12px) scale(1.05);
+}
+
+.popular {
+    border: 2px solid #ffd369;
+}
+
+/* Badge */
+.badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #ffd369;
+    color: black;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+/* Price */
+.price {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+/* Features */
+.features li {
+    list-style: none;
+    margin: 8px 0;
+}
+
+/* Button */
+.btn {
+    background: #ffd369;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+}
+
+.popup-content {
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 15px;
+    width: 300px;
+    margin: 100px auto;
+    text-align: center;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>📚 SmartLibrary</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="find.html">Find</a>
+        <a href="blog.html">Blog</a>
+    </div>
+</div>
+
+<div class="pricing-section">
+
+<h1>Choose Your Plan</h1>
+
+<!-- Toggle -->
+<div class="toggle">
+    <button class="active-toggle" onclick="setMonthly()">Monthly</button>
+    <button onclick="setYearly()">Yearly (Save 20%)</button>
+</div>
+
+<div class="pricing-container">
+
+<!-- Basic -->
+<div class="price-card">
+    <h2>Basic</h2>
+    <p class="price" id="basicPrice">Free</p>
+    <ul class="features">
+        <li>✔ 50 Books</li>
+        <li>✔ Basic Support</li>
+        <li>❌ Reports</li>
+    </ul>
+    <button class="btn" onclick="buyPlan('Basic')">Get Started</button>
+</div>
+
+<!-- Standard -->
+<div class="price-card popular">
+    <span class="badge">Popular</span>
+    <h2>Standard</h2>
+    <p class="price" id="standardPrice">₹499</p>
+    <ul class="features">
+        <li>✔ 500 Books</li>
+        <li>✔ Email Support</li>
+        <li>✔ Reports</li>
+    </ul>
+    <button class="btn" onclick="buyPlan('Standard')">Choose</button>
+</div>
+
+<!-- Premium -->
+<div class="price-card">
+    <h2>Premium</h2>
+    <p class="price" id="premiumPrice">₹999</p>
+    <ul class="features">
+        <li>✔ Unlimited Books</li>
+        <li>✔ Priority Support</li>
+        <li>✔ Advanced Reports</li>
+    </ul>
+    <button class="btn" onclick="buyPlan('Premium')">Go Premium</button>
+</div>
+
+</div>
+</div>
+
+<!-- Payment Popup -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>Payment</h2>
+        <p id="planName"></p>
+        <input type="text" placeholder="Card Number"><br><br>
+        <input type="text" placeholder="Expiry"><br><br>
+        <button class="btn" onclick="confirmPayment()">Pay</button>
+    </div>
+</div>
+
+<script>
+function setMonthly() {
+    document.getElementById("standardPrice").innerText = "₹499";
+    document.getElementById("premiumPrice").innerText = "₹999";
+}
+
+function setYearly() {
+    document.getElementById("standardPrice").innerText = "₹3999/year";
+    document.getElementById("premiumPrice").innerText = "₹7999/year";
+}
+
+function buyPlan(plan) {
+    document.getElementById("popup").style.display = "block";
+    document.getElementById("planName").innerText = "Plan: " + plan;
+}
+
+function confirmPayment() {
+    alert("Payment Successful 🎉");
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>

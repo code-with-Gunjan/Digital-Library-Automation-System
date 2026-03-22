@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Issue Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🔄 Issue Book</h1>
+
+    <input type="text" id="student" placeholder="Student Name">
+    <input type="text" id="book" placeholder="Book Name">
+
+    <button onclick="issueBook()">Issue</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Book</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="issueList"></tbody>
+    </table>
+</div>
+
+<script>
+let issues = JSON.parse(localStorage.getItem("issues")) || [];
+
+function saveIssues() {
+    localStorage.setItem("issues", JSON.stringify(issues));
+}
+
+function issueBook() {
+    let student = document.getElementById("student").value;
+    let book = document.getElementById("book").value;
+
+    if (!student || !book) {
+        alert("Fill all fields");
+        return;
+    }
+
+    issues.push({ student, book, status: "Issued" });
+    saveIssues();
+    displayIssues();
+}
+
+function displayIssues() {
+    let list = document.getElementById("issueList");
+    list.innerHTML = "";
+
+    issues.forEach(i => {
+        list.innerHTML += `
+            <tr>
+                <td>${i.student}</td>
+                <td>${i.book}</td>
+                <td>${i.status}</td>
+            </tr>
+        `;
+    });
+}
+
+displayIssues();
+</script>
+
+</body>
+</html>

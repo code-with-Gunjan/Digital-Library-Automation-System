@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Library - Home</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Hero Full Screen */
+.hero2 {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* Gradient text */
+.hero2 h1 {
+    font-size: 55px;
+    background: linear-gradient(90deg, #ffd369, #fff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Sub text */
+.hero2 p {
+    max-width: 600px;
+    opacity: 0.8;
+}
+
+/* Button */
+.hero2 button {
+    margin-top: 20px;
+}
+
+/* Section cards */
+.section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.box {
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: scale(1.05);
+}
+
+/* Highlight banner */
+.banner {
+    margin: 50px;
+    padding: 40px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.2);
+    text-align: center;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>📚 SmartLibrary</h2>
+    <div>
+        <a href="home.html">Home</a>
+        <a href="index.html">Dashboard</a>
+        <a href="about.html">About</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="find.html">Find</a>
+        <a href="blog.html">Blog</a>
+    </div>
+</div>
+
+<!-- Hero -->
+<div class="hero2">
+    <h1>Future of Digital Libraries 🚀</h1>
+    <p>
+        Manage, explore and track libraries with modern technology.
+        Fast, secure and easy to use platform.
+    </p>
+    <button class="btn">Start Now</button>
+</div>
+
+<!-- Features -->
+<div class="section">
+    <h2>Why Choose Us?</h2>
+
+    <div class="grid">
+        <div class="box">⚡ Fast Performance</div>
+        <div class="box">🔒 Secure System</div>
+        <div class="box">📱 Easy to Use</div>
+        <div class="box">🌐 Cloud Ready</div>
+    </div>
+</div>
+
+<!-- Banner -->
+<div class="banner">
+    <h2>1000+ Users Trust Our System 💯</h2>
+    <p>Join the future of library management today</p>
+</div>
+
+</body>
+</html>

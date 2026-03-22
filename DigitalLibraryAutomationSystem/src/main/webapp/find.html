@@ -1,0 +1,136 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Find Library</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.find-section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* Search Box */
+.search-box {
+    margin-top: 20px;
+}
+
+.search-box input {
+    padding: 12px;
+    width: 250px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+}
+
+.search-box button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ffd369;
+    cursor: pointer;
+}
+
+/* Results */
+.results {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.library-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    border-radius: 20px;
+    width: 250px;
+    transition: 0.3s;
+}
+
+.library-card:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+/* Map Box */
+.map-box {
+    margin-top: 40px;
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>📚 SmartLibrary</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="find.html">Find</a>
+        <a href="blog.html">Blog</a>
+    </div>
+</div>
+
+<!-- Find Section -->
+<div class="find-section">
+
+    <h1>Find Nearby Libraries</h1>
+    <p>Search libraries in your city</p>
+
+    <!-- Search -->
+    <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Enter city name...">
+        <button onclick="searchLibrary()">Search</button>
+    </div>
+
+    <!-- Results -->
+    <div class="results" id="results"></div>
+
+    <!-- Map -->
+    <div class="map-box">
+        📍 Map view will be integrated here (Google Maps in future)
+    </div>
+
+</div>
+
+<script>
+function searchLibrary() {
+    let city = document.getElementById("cityInput").value;
+
+    if (!city) {
+        alert("Please enter a city name");
+        return;
+    }
+
+    let results = document.getElementById("results");
+
+    // Dummy Data
+    let libraries = [
+        { name: "City Central Library", location: city },
+        { name: "Knowledge Hub", location: city },
+        { name: "Study Point Library", location: city }
+    ];
+
+    results.innerHTML = "";
+
+    libraries.forEach(lib => {
+        results.innerHTML += `
+            <div class="library-card">
+                <h3>${lib.name}</h3>
+                <p>📍 ${lib.location}</p>
+                <button class="btn">View</button>
+            </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
